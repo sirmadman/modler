@@ -2,8 +2,6 @@
 
 namespace Modler;
 
-include_once __DIR__ . '/TestCollection.php';
-
 use PHPUnit\Framework\TestCase;
 
 class CollectionTest extends TestCase

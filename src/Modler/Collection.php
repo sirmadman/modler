@@ -240,7 +240,7 @@ class Collection implements Countable, Iterator, ArrayAccess
      */
     public function filter(callable $function): self
     {
-        $class = get_class();
+        $class = get_class($this);
         $self = new $class();
 
         foreach ($this->data as $data) {

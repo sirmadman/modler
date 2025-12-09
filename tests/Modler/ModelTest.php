@@ -2,9 +2,6 @@
 
 namespace Modler;
 
-include_once __DIR__ . '/TestModel.php';
-include_once __DIR__ . '/OtherModel.php';
-
 use PHPUnit\Framework\TestCase;
 use InvalidArgumentException;
 
