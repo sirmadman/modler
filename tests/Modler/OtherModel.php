@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Modler;
 
@@ -14,11 +14,11 @@ class OtherModel extends Model
 
     public function callMeMaybe($test): void
     {
-        $this->setValue('test', 'foobarbaz - ' . $test);
+        $this->setValue('test', 'foobarbaz - '.$test);
     }
 
     public function callMeReturnValue($test): string
     {
-        return 'this is a value: ' . $test;
+        return 'this is a value: '.$test;
     }
 }

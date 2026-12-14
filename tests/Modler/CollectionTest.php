@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace Modler;
 
@@ -18,16 +18,18 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test that, by default, a collection is empty (count)
-     */
+    * Test that, by default, a collection is empty (count)
+    */
+    #[Test]
     public function testCollectionEmpty(): void
     {
         $this->assertEquals(count($this->collection), 0);
     }
 
     /**
-     * Test that an item is added to the collection correctly
-     */
+    * Test that an item is added to the collection correctly
+    */
+    #[Test]
     public function testAddToCollection(): void
     {
         $data = array('foo' => 'bar');
@@ -37,8 +39,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the iteration of the collection
-     */
+    * Test the iteration of the collection
+    */
+    #[Test]
     public function testIterateCollection(): void
     {
         $this->collection->add('foo');
@@ -50,8 +53,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the return of a collection values as an array
-     */
+    * Test the return of a collection values as an array
+    */
+    #[Test]
     public function testCollectionToArray(): void
     {
         $data = array('foo' => 'bar');
@@ -64,9 +68,10 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the output of the toArray when one value is an object
-     *     and another is a string
-     */
+    * Test the output of the toArray when one value is an object
+    *     and another is a string
+    */
+    #[Test]
     public function testCollectionToArrayMixed(): void
     {
         $model = new TestModel();
@@ -86,9 +91,10 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the expansion of the inner models when toArray
-     *     is called on a collection with expand = true
-     */
+    * Test the expansion of the inner models when toArray
+    *     is called on a collection with expand = true
+    */
+    #[Test]
     public function testCollectionToArrayExpanded(): void
     {
         $model = new TestModel();
@@ -103,8 +109,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test that a collection can be iterated over
-     */
+    * Test that a collection can be iterated over
+    */
+    #[Test]
     public function testCollectionIteratable(): void
     {
         $this->collection->add(array('foo' => 'bar'));
@@ -118,8 +125,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the removal of an item from the collection
-     */
+    * Test the removal of an item from the collection
+    */
+    #[Test]
     public function testRemoveFromCollection(): void
     {
         $this->collection->add(array('foo' => 'bar'));
@@ -133,8 +141,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test that the filter handling works as expected
-     */
+    * Test that the filter handling works as expected
+    */
+    #[Test]
     public function testFilterByValue(): void
     {
         $this->collection->add(array('foo' => 'bar'));
@@ -151,8 +160,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the slicing of the collection data
-     */
+    * Test the slicing of the collection data
+    */
+    #[Test]
     public function testSliceCollection(): void
     {
         $this->collection->add('foo');
@@ -171,8 +181,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the "contains" checking for the collections
-     */
+    * Test the "contains" checking for the collections
+    */
+    #[Test]
     public function testCollectionContains(): void
     {
         $this->collection->add('foo');
@@ -182,8 +193,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test that the collection does not contain the value
-     */
+    * Test that the collection does not contain the value
+    */
+    #[Test]
     public function testCollectionDoesNotContain(): void
     {
         $this->collection->add('foo');
@@ -193,8 +205,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the "take" method on a collection
-     */
+    * Test the "take" method on a collection
+    */
+    #[Test]
     public function testLimitWithTake(): void
     {
         $data = array('foo', 'bar', 'baz', 'quux', 'foobar', 'barbaz');
@@ -212,8 +225,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the default sorting (as string), descending
-     */
+    * Test the default sorting (as string), descending
+    */
+    #[Test]
     public function testOrderStringDataDefaultSort(): void
     {
         $data = array('foo', 'bar', 'quux', 'baz', 'foobar', 'barbaz');
@@ -230,8 +244,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the order by a property with the default sort (well, DESC is default)
-     */
+    * Test the order by a property with the default sort (well, DESC is default)
+    */
+    #[Test]
     public function testOrderObjectPropertyDefaultSort(): void
     {
         $data = array('foo', 'bar', 'quux', 'baz', 'foobar', 'barbaz');
@@ -250,8 +265,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the "find" when the collection contains Modler models
-     */
+    * Test the "find" when the collection contains Modler models
+    */
+    #[Test]
     public function testFindModlerModels(): void
     {
         for ($i = 1; $i <= 10; $i++) {
@@ -263,8 +279,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the "find" when the collection contains regular objects
-     */
+    * Test the "find" when the collection contains regular objects
+    */
+    #[Test]
     public function testFndSimpleObject(): void
     {
         for ($i = 1; $i <= 10; $i++) {
@@ -277,8 +294,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the "find" when the collection contains arrays
-     */
+    * Test the "find" when the collection contains arrays
+    */
+    #[Test]
     public function testFindArrays(): void
     {
         for ($i = 1; $i <= 10; $i++) {
@@ -290,8 +308,9 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the "find" when the collection contains just values
-     */
+    * Test the "find" when the collection contains just values
+    */
+    #[Test]
     public function testFindJustValues(): void
     {
         for ($i = 1; $i <= 10; $i++) {
@@ -302,9 +321,10 @@ class CollectionTest extends TestCase
     }
 
     /**
-     * Test the "find" when the "all" option is given
-     *     telling it to return a set not just the first match
-     */
+    * Test the "find" when the "all" option is given
+    *     telling it to return a set not just the first match
+    */
+    #[Test]
     public function testFindMatchAll(): void
     {
         $this->collection->add(new TestModel(['id' => 2]));
